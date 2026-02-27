@@ -7,21 +7,25 @@ function App(){
   const[error,setError]=useState("");
 
   const fetchMovies = (query) => {
-    setLoading(true);
+  setLoading(true);
 
-    fetch(`https://www.omdbapi.com/?apikey=5f825d74&s=${query}`)
-      .then((response) => response.json())
-      .then((data) => {
-        if (data.Response === "True") {
-          setMovies(data.Search);
-          setError("");
-        } else {
-          setMovies([]);
-          setError(data.Error);
-        }
-        setLoading(false);
-      });
-  };
+  fetch(`https://www.omdbapi.com/?apikey=5f825d74&s=${query}`)
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.Response === "True") {
+        setMovies(data.Search);
+        setError("");
+      } else {
+        setMovies([]);
+        setError(data.Error);
+      }
+      setLoading(false);
+    })
+    .catch((err) => {
+      setError("Something went wrong. API blocked in production.");
+      setLoading(false);
+    });
+};
 
  const handleSearch=()=>{
    fetchMovies(search);
