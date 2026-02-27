@@ -9,7 +9,7 @@ function App(){
   const fetchMovies = (query) => {
     setLoading(true);
 
-    fetch(`http://www.omdbapi.com/?apikey=5f825d74&s=${query}`)
+    fetch(`https://www.omdbapi.com/?apikey=5f825d74&s=${query}`)
       .then((response) => response.json())
       .then((data) => {
         if (data.Response === "True") {
